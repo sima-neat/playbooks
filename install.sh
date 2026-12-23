@@ -81,6 +81,12 @@ fi
 sima_cli="$(resolve_sima_cli)"
 echo "Using sima-cli: ${sima_cli}"
 
+# sima-build-app replaces this skill. sima-cli keeps an installed skill when its source
+# renames it, so agents would see both builders.
+if "${sima_cli}" playbooks describe neat-application-builder >/dev/null 2>&1; then
+    "${sima_cli}" playbooks delete neat-application-builder --yes
+fi
+
 while IFS= read -r raw_name || [[ -n "${raw_name}" ]]; do
     name="$(printf '%s' "${raw_name}" | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')"
     [[ -z "${name}" ]] && continue

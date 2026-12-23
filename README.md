@@ -5,7 +5,7 @@ This repository is the index of Neat coding agent skills and rules playbooks. It
 ## Contents
 
 - `manifest.txt` lists the playbook install targets, one per line. These entries can point to different locations supported by `sima-cli playbooks install`.
-- `install.sh` finds `sima-cli`, reads `manifest.txt`, and runs `sima-cli playbooks install <name>` for each non-empty entry.
+- `install.sh` finds `sima-cli`, reads `manifest.txt`, and runs `sima-cli playbooks install <name>` for each non-empty entry. It first removes `neat-application-builder`, which `sima-build-app` replaces.
 - `metadata.json` describes this index package for Palette SDK installation.
 
 ## Updating the Manifest
